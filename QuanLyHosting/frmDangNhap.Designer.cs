@@ -37,6 +37,7 @@
             label3 = new Label();
             btnDangNhap = new Button();
             btnHuyBo = new Button();
+            checkMK = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -46,7 +47,7 @@
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.Location = new Point(0, 0);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(380, 418);
+            pictureBox1.Size = new Size(380, 425);
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
@@ -73,9 +74,9 @@
             // 
             txtMatKhau.Location = new Point(458, 256);
             txtMatKhau.Name = "txtMatKhau";
-            txtMatKhau.PasswordChar = '*';
             txtMatKhau.Size = new Size(267, 27);
             txtMatKhau.TabIndex = 3;
+            txtMatKhau.UseSystemPasswordChar = true;
             txtMatKhau.KeyDown += txtMatKhau_KeyDown;
             // 
             // label2
@@ -122,12 +123,24 @@
             btnHuyBo.UseVisualStyleBackColor = false;
             btnHuyBo.Click += btnHuyBo_Click;
             // 
+            // checkMK
+            // 
+            checkMK.AutoSize = true;
+            checkMK.Location = new Point(460, 289);
+            checkMK.Name = "checkMK";
+            checkMK.Size = new Size(128, 24);
+            checkMK.TabIndex = 8;
+            checkMK.Text = "Xem Mật Khẩu";
+            checkMK.UseVisualStyleBackColor = true;
+            checkMK.CheckedChanged += checkMK_CheckedChanged;
+            // 
             // frmDangNhap
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.AliceBlue;
-            ClientSize = new Size(750, 418);
+            ClientSize = new Size(750, 425);
+            Controls.Add(checkMK);
             Controls.Add(btnHuyBo);
             Controls.Add(btnDangNhap);
             Controls.Add(label3);
@@ -157,5 +170,6 @@
         private Button btnHuyBo;
         public TextBox txtTenDangNhap;
         public TextBox txtMatKhau;
+        private CheckBox checkMK;
     }
 }

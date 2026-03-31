@@ -34,5 +34,18 @@ namespace QuanLyHosting
         {
             frmDangNhap.ActiveForm.Close();
         }
+
+        private void checkMK_CheckedChanged(object sender, EventArgs e)
+        {
+            // Nếu người dùng đánh dấu tích vào ô Xem Mật Khẩu
+            if (checkMK.Checked)
+            {
+                txtMatKhau.UseSystemPasswordChar = false; // Hiện chữ ra bình thường
+            }
+            else
+            {
+                txtMatKhau.UseSystemPasswordChar = true;  // Giấu thành các dấu chấm đen
+            }
+        }
     }
 }

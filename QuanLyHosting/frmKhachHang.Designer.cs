@@ -50,6 +50,8 @@
             label7 = new Label();
             label5 = new Label();
             groupBox3 = new GroupBox();
+            label2 = new Label();
+            txtDiaChi = new TextBox();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             groupBox3.SuspendLayout();
@@ -80,6 +82,7 @@
             dataGridView.ReadOnly = true;
             dataGridView.RowHeadersVisible = false;
             dataGridView.RowHeadersWidth = 51;
+            dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView.Size = new Size(1510, 760);
             dataGridView.TabIndex = 0;
             // 
@@ -124,7 +127,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
             label1.ForeColor = Color.Black;
-            label1.Location = new Point(27, 163);
+            label1.Location = new Point(27, 136);
             label1.Name = "label1";
             label1.Size = new Size(70, 23);
             label1.TabIndex = 27;
@@ -133,9 +136,9 @@
             // txtEmail
             // 
             txtEmail.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
-            txtEmail.Location = new Point(235, 156);
+            txtEmail.Location = new Point(235, 129);
             txtEmail.Name = "txtEmail";
-            txtEmail.Size = new Size(815, 30);
+            txtEmail.Size = new Size(294, 30);
             txtEmail.TabIndex = 26;
             // 
             // btnTimKiem
@@ -285,6 +288,8 @@
             // 
             // groupBox3
             // 
+            groupBox3.Controls.Add(label2);
+            groupBox3.Controls.Add(txtDiaChi);
             groupBox3.Controls.Add(label1);
             groupBox3.Controls.Add(txtEmail);
             groupBox3.Controls.Add(btnTimKiem);
@@ -307,6 +312,25 @@
             groupBox3.TabIndex = 14;
             groupBox3.TabStop = false;
             groupBox3.Text = "Thông tin khách hàng";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
+            label2.ForeColor = Color.Black;
+            label2.Location = new Point(27, 204);
+            label2.Name = "label2";
+            label2.Size = new Size(85, 23);
+            label2.TabIndex = 29;
+            label2.Text = "Địa Chỉ :";
+            // 
+            // txtDiaChi
+            // 
+            txtDiaChi.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
+            txtDiaChi.Location = new Point(235, 197);
+            txtDiaChi.Name = "txtDiaChi";
+            txtDiaChi.Size = new Size(815, 30);
+            txtDiaChi.TabIndex = 28;
             // 
             // frmKhachHang
             // 
@@ -349,5 +373,7 @@
         private DataGridViewTextBoxColumn HovaTen;
         private DataGridViewTextBoxColumn DienThoai;
         private DataGridViewTextBoxColumn Email;
+        private Label label2;
+        private TextBox txtDiaChi;
     }
 }

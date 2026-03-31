@@ -260,8 +260,7 @@ namespace QuanLyHosting
                 hd.KhachHangID = (int)cboKhachHang.SelectedValue;
                 hd.TongTien = (decimal)(double)hoaDonChiTiet.Sum(x => x.ThanhTien); // Cộng tổng tiền giỏ hàng
 
-                // hd.GhiChu = txtGhiChu.Text; // Nếu ní có TextBox Ghi Chú thì mở dòng này ra
-
+                
                 db.SaveChanges(); // Lưu cái bảng Cha để nó tự đẻ ra ID (Nếu là thêm mới)
 
                 // Duyệt qua từng món trong Giỏ hàng (Grid) để lưu xuống DB

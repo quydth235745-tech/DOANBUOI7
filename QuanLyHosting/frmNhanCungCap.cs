@@ -18,15 +18,7 @@ namespace QuanLyHosting
         QLHTDbContext context = new QLHTDbContext();
         bool xuLyThem = false;
         int id;
-
-        // Hàm Load dữ liệu (Xuất ra GridView)
-        private void LoadData()
-        {
-            var ds = context.NhaCungCap
-                        .Select(x => new { x.ID, x.TenNhaCungCap })
-                        .ToList();
-            dataGridView.DataSource = ds;
-        }
+        
         private void BatTatChucNang(bool giaTri)
         {
             btnLuu.Enabled = giaTri;
@@ -114,7 +106,7 @@ namespace QuanLyHosting
                 {
                     context.NhaCungCap.Remove(ncc);
                     context.SaveChanges();
-                    LoadData();
+                    frmNhanCungCap_Load(sender, e); // Tải lại dữ liệu sau khi xóa
                 }
             }
         }
@@ -147,7 +139,7 @@ namespace QuanLyHosting
             context.SaveChanges(); // Lưu xuống SQL
             MessageBox.Show("Đã lưu dữ liệu thành công!");
             BatTatChucNang(false);
-            LoadData();
+            frmNhanCungCap_Load(sender, e); // Tải lại dữ liệu để cập nhật GridView
         }
 
         private void btnHuyBo_Click(object sender, EventArgs e)

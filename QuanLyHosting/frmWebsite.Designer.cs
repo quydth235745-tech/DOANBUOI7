@@ -30,6 +30,13 @@
         {
             groupBox2 = new GroupBox();
             dgvWebsite = new DataGridView();
+            colIDWebsite = new DataGridViewTextBoxColumn();
+            IP_Server = new DataGridViewTextBoxColumn();
+            TenKhachHang = new DataGridViewTextBoxColumn();
+            TenWebsite = new DataGridViewTextBoxColumn();
+            TenGoi = new DataGridViewTextBoxColumn();
+            NgayHetHan = new DataGridViewTextBoxColumn();
+            TrangThai = new DataGridViewTextBoxColumn();
             groupBox1 = new GroupBox();
             txtIPServer = new TextBox();
             label6 = new Label();
@@ -52,13 +59,6 @@
             btnSua = new Button();
             btnThem = new Button();
             label1 = new Label();
-            colIDWebsite = new DataGridViewTextBoxColumn();
-            IP_Server = new DataGridViewTextBoxColumn();
-            TenKhachHang = new DataGridViewTextBoxColumn();
-            TenWebsite = new DataGridViewTextBoxColumn();
-            TenGoi = new DataGridViewTextBoxColumn();
-            NgayHetHan = new DataGridViewTextBoxColumn();
-            TrangThai = new DataGridViewTextBoxColumn();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvWebsite).BeginInit();
             groupBox1.SuspendLayout();
@@ -88,9 +88,65 @@
             dgvWebsite.Name = "dgvWebsite";
             dgvWebsite.RowHeadersVisible = false;
             dgvWebsite.RowHeadersWidth = 51;
+            dgvWebsite.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvWebsite.Size = new Size(1437, 574);
             dgvWebsite.TabIndex = 0;
             dgvWebsite.CellClick += dgvWebsite_CellClick;
+            // 
+            // colIDWebsite
+            // 
+            colIDWebsite.DataPropertyName = "ID";
+            colIDWebsite.FillWeight = 25.8920135F;
+            colIDWebsite.HeaderText = "ID";
+            colIDWebsite.MinimumWidth = 6;
+            colIDWebsite.Name = "colIDWebsite";
+            colIDWebsite.Resizable = DataGridViewTriState.True;
+            // 
+            // IP_Server
+            // 
+            IP_Server.DataPropertyName = "IP_Server";
+            IP_Server.HeaderText = "IP Server";
+            IP_Server.MinimumWidth = 6;
+            IP_Server.Name = "IP_Server";
+            // 
+            // TenKhachHang
+            // 
+            TenKhachHang.DataPropertyName = "TenKhachHang";
+            TenKhachHang.FillWeight = 107.59285F;
+            TenKhachHang.HeaderText = "Tên Khách Hàng";
+            TenKhachHang.MinimumWidth = 6;
+            TenKhachHang.Name = "TenKhachHang";
+            // 
+            // TenWebsite
+            // 
+            TenWebsite.DataPropertyName = "TenWebsite";
+            TenWebsite.FillWeight = 107.59285F;
+            TenWebsite.HeaderText = "Tên Website";
+            TenWebsite.MinimumWidth = 6;
+            TenWebsite.Name = "TenWebsite";
+            // 
+            // TenGoi
+            // 
+            TenGoi.DataPropertyName = "TenGoi";
+            TenGoi.FillWeight = 135.5101F;
+            TenGoi.HeaderText = "Tên Gói";
+            TenGoi.MinimumWidth = 6;
+            TenGoi.Name = "TenGoi";
+            // 
+            // NgayHetHan
+            // 
+            NgayHetHan.DataPropertyName = "NgayHetHan";
+            NgayHetHan.HeaderText = "Ngày hết hạn";
+            NgayHetHan.MinimumWidth = 6;
+            NgayHetHan.Name = "NgayHetHan";
+            // 
+            // TrangThai
+            // 
+            TrangThai.DataPropertyName = "TrangThai";
+            TrangThai.FillWeight = 107.59285F;
+            TrangThai.HeaderText = "Trang Thái";
+            TrangThai.MinimumWidth = 6;
+            TrangThai.Name = "TrangThai";
             // 
             // groupBox1
             // 
@@ -342,61 +398,6 @@
             label1.Size = new Size(142, 22);
             label1.TabIndex = 0;
             label1.Text = "Tên Website (*):";
-            // 
-            // colIDWebsite
-            // 
-            colIDWebsite.DataPropertyName = "ID";
-            colIDWebsite.FillWeight = 25.8920135F;
-            colIDWebsite.HeaderText = "ID";
-            colIDWebsite.MinimumWidth = 6;
-            colIDWebsite.Name = "colIDWebsite";
-            colIDWebsite.Resizable = DataGridViewTriState.True;
-            // 
-            // IP_Server
-            // 
-            IP_Server.DataPropertyName = "IP_Server";
-            IP_Server.HeaderText = "IP Server";
-            IP_Server.MinimumWidth = 6;
-            IP_Server.Name = "IP_Server";
-            // 
-            // TenKhachHang
-            // 
-            TenKhachHang.DataPropertyName = "TenKhachHang";
-            TenKhachHang.FillWeight = 107.59285F;
-            TenKhachHang.HeaderText = "Tên Khách Hàng";
-            TenKhachHang.MinimumWidth = 6;
-            TenKhachHang.Name = "TenKhachHang";
-            // 
-            // TenWebsite
-            // 
-            TenWebsite.DataPropertyName = "TenWebsite";
-            TenWebsite.FillWeight = 107.59285F;
-            TenWebsite.HeaderText = "Tên Website";
-            TenWebsite.MinimumWidth = 6;
-            TenWebsite.Name = "TenWebsite";
-            // 
-            // TenGoi
-            // 
-            TenGoi.DataPropertyName = "TenGoi";
-            TenGoi.FillWeight = 135.5101F;
-            TenGoi.HeaderText = "Tên Gói";
-            TenGoi.MinimumWidth = 6;
-            TenGoi.Name = "TenGoi";
-            // 
-            // NgayHetHan
-            // 
-            NgayHetHan.DataPropertyName = "NgayHetHan";
-            NgayHetHan.HeaderText = "Ngày hết hạn";
-            NgayHetHan.MinimumWidth = 6;
-            NgayHetHan.Name = "NgayHetHan";
-            // 
-            // TrangThai
-            // 
-            TrangThai.DataPropertyName = "TrangThai";
-            TrangThai.FillWeight = 107.59285F;
-            TrangThai.HeaderText = "Trang Thái";
-            TrangThai.MinimumWidth = 6;
-            TrangThai.Name = "TrangThai";
             // 
             // frmWebsite
             // 

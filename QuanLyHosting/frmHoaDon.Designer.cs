@@ -30,6 +30,12 @@
         {
             groupBox1 = new GroupBox();
             dataGridView = new DataGridView();
+            STT = new DataGridViewTextBoxColumn();
+            HoVaTenNhanVien = new DataGridViewTextBoxColumn();
+            HoVaTenKhachHang = new DataGridViewTextBoxColumn();
+            NgayLap = new DataGridViewTextBoxColumn();
+            TongTienHoaDon = new DataGridViewTextBoxColumn();
+            XemChiTiet = new DataGridViewLinkColumn();
             btnNhap = new Button();
             btnXuatExcel = new Button();
             btnTimKiem = new Button();
@@ -38,12 +44,6 @@
             btnXoa = new Button();
             btnSua = new Button();
             btnLapHoaDon = new Button();
-            STT = new DataGridViewTextBoxColumn();
-            HoVaTenNhanVien = new DataGridViewTextBoxColumn();
-            HoVaTenKhachHang = new DataGridViewTextBoxColumn();
-            NgayLap = new DataGridViewTextBoxColumn();
-            TongTienHoaDon = new DataGridViewTextBoxColumn();
-            XemChiTiet = new DataGridViewLinkColumn();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             SuspendLayout();
@@ -71,9 +71,60 @@
             dataGridView.Name = "dataGridView";
             dataGridView.RowHeadersVisible = false;
             dataGridView.RowHeadersWidth = 51;
+            dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView.Size = new Size(1437, 788);
             dataGridView.TabIndex = 0;
             dataGridView.CellClick += dataGridView_CellClick;
+            // 
+            // STT
+            // 
+            STT.DataPropertyName = "STT";
+            STT.FillWeight = 35.71735F;
+            STT.HeaderText = "ID";
+            STT.MinimumWidth = 6;
+            STT.Name = "STT";
+            // 
+            // HoVaTenNhanVien
+            // 
+            HoVaTenNhanVien.DataPropertyName = "HoVaTenNhanVien";
+            HoVaTenNhanVien.FillWeight = 126.439407F;
+            HoVaTenNhanVien.HeaderText = "Nhân Viên";
+            HoVaTenNhanVien.MinimumWidth = 6;
+            HoVaTenNhanVien.Name = "HoVaTenNhanVien";
+            // 
+            // HoVaTenKhachHang
+            // 
+            HoVaTenKhachHang.DataPropertyName = "HoVaTenKhachHang";
+            HoVaTenKhachHang.FillWeight = 126.439407F;
+            HoVaTenKhachHang.HeaderText = "Khách Hàng";
+            HoVaTenKhachHang.MinimumWidth = 6;
+            HoVaTenKhachHang.Name = "HoVaTenKhachHang";
+            // 
+            // NgayLap
+            // 
+            NgayLap.DataPropertyName = "NgayLap";
+            NgayLap.FillWeight = 126.439407F;
+            NgayLap.HeaderText = "Ngày Lập";
+            NgayLap.MinimumWidth = 6;
+            NgayLap.Name = "NgayLap";
+            // 
+            // TongTienHoaDon
+            // 
+            TongTienHoaDon.DataPropertyName = "TongTienHoaDon";
+            TongTienHoaDon.FillWeight = 126.439407F;
+            TongTienHoaDon.HeaderText = "Tổng tiền hóa đơn";
+            TongTienHoaDon.MinimumWidth = 6;
+            TongTienHoaDon.Name = "TongTienHoaDon";
+            // 
+            // XemChiTiet
+            // 
+            XemChiTiet.DataPropertyName = "XemChiTiet";
+            XemChiTiet.FillWeight = 126.439407F;
+            XemChiTiet.HeaderText = "Chi tiết";
+            XemChiTiet.MinimumWidth = 6;
+            XemChiTiet.Name = "XemChiTiet";
+            XemChiTiet.Resizable = DataGridViewTriState.True;
+            XemChiTiet.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // btnNhap
             // 
@@ -165,56 +216,6 @@
             btnLapHoaDon.Text = "Lập hoá đơn mới...";
             btnLapHoaDon.UseVisualStyleBackColor = true;
             btnLapHoaDon.Click += btnLapHoaDon_Click;
-            // 
-            // STT
-            // 
-            STT.DataPropertyName = "STT";
-            STT.FillWeight = 35.71735F;
-            STT.HeaderText = "ID";
-            STT.MinimumWidth = 6;
-            STT.Name = "STT";
-            // 
-            // HoVaTenNhanVien
-            // 
-            HoVaTenNhanVien.DataPropertyName = "HoVaTenNhanVien";
-            HoVaTenNhanVien.FillWeight = 126.439407F;
-            HoVaTenNhanVien.HeaderText = "Nhân Viên";
-            HoVaTenNhanVien.MinimumWidth = 6;
-            HoVaTenNhanVien.Name = "HoVaTenNhanVien";
-            // 
-            // HoVaTenKhachHang
-            // 
-            HoVaTenKhachHang.DataPropertyName = "HoVaTenKhachHang";
-            HoVaTenKhachHang.FillWeight = 126.439407F;
-            HoVaTenKhachHang.HeaderText = "Khách Hàng";
-            HoVaTenKhachHang.MinimumWidth = 6;
-            HoVaTenKhachHang.Name = "HoVaTenKhachHang";
-            // 
-            // NgayLap
-            // 
-            NgayLap.DataPropertyName = "NgayLap";
-            NgayLap.FillWeight = 126.439407F;
-            NgayLap.HeaderText = "Ngày Lập";
-            NgayLap.MinimumWidth = 6;
-            NgayLap.Name = "NgayLap";
-            // 
-            // TongTienHoaDon
-            // 
-            TongTienHoaDon.DataPropertyName = "TongTienHoaDon";
-            TongTienHoaDon.FillWeight = 126.439407F;
-            TongTienHoaDon.HeaderText = "Tổng tiền hóa đơn";
-            TongTienHoaDon.MinimumWidth = 6;
-            TongTienHoaDon.Name = "TongTienHoaDon";
-            // 
-            // XemChiTiet
-            // 
-            XemChiTiet.DataPropertyName = "XemChiTiet";
-            XemChiTiet.FillWeight = 126.439407F;
-            XemChiTiet.HeaderText = "Chi tiết";
-            XemChiTiet.MinimumWidth = 6;
-            XemChiTiet.Name = "XemChiTiet";
-            XemChiTiet.Resizable = DataGridViewTriState.True;
-            XemChiTiet.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // frmHoaDon
             // 

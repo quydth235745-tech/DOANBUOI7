@@ -28,15 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
-            colIDHosting = new DataGridViewTextBoxColumn();
-            TenLoai = new DataGridViewTextBoxColumn();
-            TenNhaCungCap = new DataGridViewTextBoxColumn();
-            TenGoi = new DataGridViewTextBoxColumn();
-            DungLuong = new DataGridViewTextBoxColumn();
-            DonGia = new DataGridViewTextBoxColumn();
-            HinhAnh = new DataGridViewImageColumn();
             btnXoay = new Button();
             btnDoiAnh = new Button();
             picHinhAnh = new PictureBox();
@@ -60,12 +54,19 @@
             btnThem = new Button();
             label1 = new Label();
             groupBox1 = new GroupBox();
+            numSoNam = new NumericUpDown();
+            label8 = new Label();
             txtDungLuong = new TextBox();
             txtBangThong = new TextBox();
             label7 = new Label();
             btnLuu = new Button();
-            numSoNam = new NumericUpDown();
-            label8 = new Label();
+            colIDHosting = new DataGridViewTextBoxColumn();
+            TenLoai = new DataGridViewTextBoxColumn();
+            TenNhaCungCap = new DataGridViewTextBoxColumn();
+            TenGoi = new DataGridViewTextBoxColumn();
+            DungLuong = new DataGridViewTextBoxColumn();
+            DonGia = new DataGridViewTextBoxColumn();
+            HinhAnh = new DataGridViewImageColumn();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picHinhAnh).BeginInit();
@@ -98,71 +99,12 @@
             dataGridView.Name = "dataGridView";
             dataGridView.RowHeadersVisible = false;
             dataGridView.RowHeadersWidth = 51;
+            dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView.Size = new Size(1918, 574);
             dataGridView.TabIndex = 0;
             dataGridView.CellContentClick += dataGridView_CellContentClick;
             dataGridView.CellFormatting += dataGridView_CellFormatting;
             dataGridView.DataError += dataGridView_DataError;
-            // 
-            // colIDHosting
-            // 
-            colIDHosting.DataPropertyName = "ID";
-            colIDHosting.FillWeight = 58.23354F;
-            colIDHosting.HeaderText = "ID";
-            colIDHosting.MinimumWidth = 6;
-            colIDHosting.Name = "colIDHosting";
-            colIDHosting.Resizable = DataGridViewTriState.True;
-            // 
-            // TenLoai
-            // 
-            TenLoai.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            TenLoai.DataPropertyName = "TenLoai";
-            TenLoai.FillWeight = 95.83384F;
-            TenLoai.HeaderText = "Phân loại";
-            TenLoai.MinimumWidth = 6;
-            TenLoai.Name = "TenLoai";
-            // 
-            // TenNhaCungCap
-            // 
-            TenNhaCungCap.DataPropertyName = "TenNhaCungCap";
-            TenNhaCungCap.FillWeight = 125.947128F;
-            TenNhaCungCap.HeaderText = "Nhà cung cấp";
-            TenNhaCungCap.MinimumWidth = 6;
-            TenNhaCungCap.Name = "TenNhaCungCap";
-            // 
-            // TenGoi
-            // 
-            TenGoi.DataPropertyName = "TenGoi";
-            TenGoi.FillWeight = 125.947128F;
-            TenGoi.HeaderText = "Tên Gói";
-            TenGoi.MinimumWidth = 6;
-            TenGoi.Name = "TenGoi";
-            // 
-            // DungLuong
-            // 
-            DungLuong.DataPropertyName = "DungLuong";
-            DungLuong.FillWeight = 106.672188F;
-            DungLuong.HeaderText = "Dung Lượng";
-            DungLuong.MinimumWidth = 6;
-            DungLuong.Name = "DungLuong";
-            // 
-            // DonGia
-            // 
-            DonGia.DataPropertyName = "DonGia";
-            DonGia.FillWeight = 106.672188F;
-            DonGia.HeaderText = "Đơn Giá";
-            DonGia.MinimumWidth = 6;
-            DonGia.Name = "DonGia";
-            // 
-            // HinhAnh
-            // 
-            HinhAnh.DataPropertyName = "HinhAnh";
-            HinhAnh.FillWeight = 106.672188F;
-            HinhAnh.HeaderText = "Hình Ảnh";
-            HinhAnh.MinimumWidth = 6;
-            HinhAnh.Name = "HinhAnh";
-            HinhAnh.Resizable = DataGridViewTriState.True;
-            HinhAnh.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // btnXoay
             // 
@@ -199,7 +141,7 @@
             // 
             // numDonGia
             // 
-            numDonGia.Location = new Point(893, 131);
+            numDonGia.Location = new Point(966, 131);
             numDonGia.Maximum = new decimal(new int[] { 100000000, 0, 0, 0 });
             numDonGia.Name = "numDonGia";
             numDonGia.Size = new Size(245, 27);
@@ -210,7 +152,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Times New Roman", 12F);
-            label6.Location = new Point(712, 136);
+            label6.Location = new Point(785, 136);
             label6.Name = "label6";
             label6.Size = new Size(117, 22);
             label6.TabIndex = 26;
@@ -220,7 +162,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Times New Roman", 12F);
-            label5.Location = new Point(712, 44);
+            label5.Location = new Point(785, 44);
             label5.Name = "label5";
             label5.Size = new Size(136, 22);
             label5.TabIndex = 25;
@@ -434,10 +376,29 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin gói hosting";
             // 
+            // numSoNam
+            // 
+            numSoNam.Location = new Point(966, 176);
+            numSoNam.Maximum = new decimal(new int[] { 100000000, 0, 0, 0 });
+            numSoNam.Name = "numSoNam";
+            numSoNam.Size = new Size(245, 27);
+            numSoNam.TabIndex = 36;
+            numSoNam.ThousandsSeparator = true;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Times New Roman", 12F);
+            label8.Location = new Point(785, 177);
+            label8.Name = "label8";
+            label8.Size = new Size(112, 22);
+            label8.TabIndex = 35;
+            label8.Text = "Số Năm (*) :";
+            // 
             // txtDungLuong
             // 
             txtDungLuong.Font = new Font("Times New Roman", 12F);
-            txtDungLuong.Location = new Point(893, 34);
+            txtDungLuong.Location = new Point(966, 34);
             txtDungLuong.Multiline = true;
             txtDungLuong.Name = "txtDungLuong";
             txtDungLuong.Size = new Size(245, 34);
@@ -446,7 +407,7 @@
             // txtBangThong
             // 
             txtBangThong.Font = new Font("Times New Roman", 12F);
-            txtBangThong.Location = new Point(893, 81);
+            txtBangThong.Location = new Point(966, 81);
             txtBangThong.Multiline = true;
             txtBangThong.Name = "txtBangThong";
             txtBangThong.Size = new Size(245, 34);
@@ -456,7 +417,7 @@
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Times New Roman", 12F);
-            label7.Location = new Point(712, 97);
+            label7.Location = new Point(785, 97);
             label7.Name = "label7";
             label7.Size = new Size(133, 22);
             label7.TabIndex = 32;
@@ -475,24 +436,67 @@
             btnLuu.UseVisualStyleBackColor = false;
             btnLuu.Click += btnLuu_Click_1;
             // 
-            // numSoNam
+            // colIDHosting
             // 
-            numSoNam.Location = new Point(893, 176);
-            numSoNam.Maximum = new decimal(new int[] { 100000000, 0, 0, 0 });
-            numSoNam.Name = "numSoNam";
-            numSoNam.Size = new Size(245, 27);
-            numSoNam.TabIndex = 36;
-            numSoNam.ThousandsSeparator = true;
+            colIDHosting.DataPropertyName = "ID";
+            colIDHosting.FillWeight = 58.23354F;
+            colIDHosting.HeaderText = "ID";
+            colIDHosting.MinimumWidth = 6;
+            colIDHosting.Name = "colIDHosting";
+            colIDHosting.Resizable = DataGridViewTriState.True;
             // 
-            // label8
+            // TenLoai
             // 
-            label8.AutoSize = true;
-            label8.Font = new Font("Times New Roman", 12F);
-            label8.Location = new Point(712, 177);
-            label8.Name = "label8";
-            label8.Size = new Size(112, 22);
-            label8.TabIndex = 35;
-            label8.Text = "Số Năm (*) :";
+            TenLoai.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            TenLoai.DataPropertyName = "TenLoai";
+            TenLoai.FillWeight = 95.83384F;
+            TenLoai.HeaderText = "Phân loại";
+            TenLoai.MinimumWidth = 6;
+            TenLoai.Name = "TenLoai";
+            // 
+            // TenNhaCungCap
+            // 
+            TenNhaCungCap.DataPropertyName = "TenNhaCungCap";
+            dataGridViewCellStyle2.BackColor = Color.White;
+            TenNhaCungCap.DefaultCellStyle = dataGridViewCellStyle2;
+            TenNhaCungCap.FillWeight = 125.947128F;
+            TenNhaCungCap.HeaderText = "Nhà cung cấp";
+            TenNhaCungCap.MinimumWidth = 6;
+            TenNhaCungCap.Name = "TenNhaCungCap";
+            // 
+            // TenGoi
+            // 
+            TenGoi.DataPropertyName = "TenGoi";
+            TenGoi.FillWeight = 125.947128F;
+            TenGoi.HeaderText = "Tên Gói";
+            TenGoi.MinimumWidth = 6;
+            TenGoi.Name = "TenGoi";
+            // 
+            // DungLuong
+            // 
+            DungLuong.DataPropertyName = "DungLuong";
+            DungLuong.FillWeight = 106.672188F;
+            DungLuong.HeaderText = "Dung Lượng";
+            DungLuong.MinimumWidth = 6;
+            DungLuong.Name = "DungLuong";
+            // 
+            // DonGia
+            // 
+            DonGia.DataPropertyName = "DonGia";
+            DonGia.FillWeight = 106.672188F;
+            DonGia.HeaderText = "Đơn Giá";
+            DonGia.MinimumWidth = 6;
+            DonGia.Name = "DonGia";
+            // 
+            // HinhAnh
+            // 
+            HinhAnh.DataPropertyName = "HinhAnh";
+            HinhAnh.FillWeight = 106.672188F;
+            HinhAnh.HeaderText = "Hình Ảnh";
+            HinhAnh.MinimumWidth = 6;
+            HinhAnh.Name = "HinhAnh";
+            HinhAnh.Resizable = DataGridViewTriState.True;
+            HinhAnh.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // frmGoiHosting
             // 
@@ -544,6 +548,11 @@
         private Label label1;
         private GroupBox groupBox1;
         private Button btnLuu;
+        private Label label7;
+        private TextBox txtBangThong;
+        private TextBox txtDungLuong;
+        private NumericUpDown numSoNam;
+        private Label label8;
         private DataGridViewTextBoxColumn colIDHosting;
         private DataGridViewTextBoxColumn TenLoai;
         private DataGridViewTextBoxColumn TenNhaCungCap;
@@ -551,10 +560,5 @@
         private DataGridViewTextBoxColumn DungLuong;
         private DataGridViewTextBoxColumn DonGia;
         private DataGridViewImageColumn HinhAnh;
-        private Label label7;
-        private TextBox txtBangThong;
-        private TextBox txtDungLuong;
-        private NumericUpDown numSoNam;
-        private Label label8;
     }
 }

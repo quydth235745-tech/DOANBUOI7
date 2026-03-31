@@ -84,6 +84,7 @@
             dgvTenMien.Name = "dgvTenMien";
             dgvTenMien.RowHeadersVisible = false;
             dgvTenMien.RowHeadersWidth = 51;
+            dgvTenMien.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvTenMien.Size = new Size(1437, 572);
             dgvTenMien.TabIndex = 0;
             dgvTenMien.CellClick += dgvTenMien_CellClick;
@@ -249,6 +250,7 @@
             btnTimKiem.TabIndex = 8;
             btnTimKiem.Text = "Tìm kiếm";
             btnTimKiem.UseVisualStyleBackColor = false;
+            btnTimKiem.Click += btnTimKiem_Click;
             // 
             // btnThoat
             // 

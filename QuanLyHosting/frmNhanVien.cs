@@ -135,6 +135,11 @@ namespace QuanLyHosting
                 }
                 context.SaveChanges();
                 frmNhanVien_Load(sender, e);
+                if (dataGridView.CurrentRow == null)
+                {
+                    MessageBox.Show("Bạn phải chọn 1 nhân viên dưới lưới trước nha!", "Nhắc nhở");
+                    return;
+                }
             }
         }
 
@@ -143,6 +148,11 @@ namespace QuanLyHosting
             xuLyThem = false;
             BatTatChucNang(true);
             id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
+            if (dataGridView.CurrentRow == null)
+            {
+                MessageBox.Show("Bạn phải chọn 1 nhân viên dưới lưới trước nha!", "Nhắc nhở");
+                return;
+            }
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {
@@ -308,8 +318,48 @@ namespace QuanLyHosting
 
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
+            // 1. Lấy dữ liệu người dùng nhập (chuyển về chữ thường để tìm cho dễ)
+            string hoTen = txtHoVaTen.Text.Trim().ToLower();
+            string sdt = txtDienThoai.Text.Trim();
+            string email = txtEmail.Text.Trim().ToLower();
 
+            // Nếu người ta bỏ trống hết mà bấm Tìm thì mình load lại danh sách gốc
+            if (string.IsNullOrEmpty(hoTen) && string.IsNullOrEmpty(sdt) && string.IsNullOrEmpty(email))
+            {
+                LoadNhanVien(); // Gọi lại hàm load lưới của ní
+                return;
+            }
 
+            using (var db = new QLHTDbContext())
+            {
+                // 2. Bộ lọc thông minh: Ô nào có chữ thì lọc theo ô đó
+                var dsTimKiem = db.NhanVien
+                    .Where(nv =>
+                        (string.IsNullOrEmpty(hoTen) || nv.HoVaTen.ToLower().Contains(hoTen)) &&
+                        (string.IsNullOrEmpty(sdt) || nv.DienThoai.Contains(sdt)) &&
+                        (string.IsNullOrEmpty(email) || nv.Email.ToLower().Contains(email))
+                    )
+                    .Select(x => new
+                    {
+                        Mã = x.ID,
+                        Họ_Tên = x.HoVaTen,
+                        SĐT = x.DienThoai,
+                        Địa_Chỉ = x.DiaChi,
+                        Tài_Khoản = x.TenDangNhap,
+                        Quyền = x.QuyenHan == 1 ? "Quản trị" : "Nhân viên"
+                    }).ToList();
+
+                // 3. Đổ kết quả ra lưới
+                BindingSource bs = new BindingSource();
+                bs.DataSource = dsTimKiem;
+                dataGridView.DataSource = bs;
+
+                // 4. Thông báo kết quả
+                if (dsTimKiem.Count > 0)
+                    MessageBox.Show($"Tìm thấy {dsTimKiem.Count} nhân viên khớp thông tin!", "Kết quả tìm kiếm", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                else
+                    MessageBox.Show("Tìm không ra ai hết ní ơi! Đổi từ khóa khác thử xem.", "Kết quả tìm kiếm", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void btnNhap_Click(object sender, EventArgs e)
@@ -335,8 +385,8 @@ namespace QuanLyHosting
                                     string sdt = row.Cell(3).GetValue<string>()?.Trim();
                                     string diaChi = row.Cell(4).GetValue<string>()?.Trim();
                                     string email = row.Cell(5).GetValue<string>()?.Trim();
-                                    string tenDN = row.Cell(5).GetValue<string>()?.Trim();
-                                    string quyenChu = row.Cell(6).GetValue<string>()?.Trim();
+                                    string tenDN = row.Cell(6).GetValue<string>()?.Trim(); // Tên ĐN là cột 6
+                                    string quyenChu = row.Cell(7).GetValue<string>()?.Trim(); // Quyền là cột 7
 
                                     // Kiểm tra trùng Tên đăng nhập
                                     if (!context.NhanVien.Any(x => x.TenDangNhap == tenDN))
@@ -392,7 +442,7 @@ namespace QuanLyHosting
                             string quyen = nv.QuyenHan == 1 ? "Quản trị" : "Nhân viên";
 
                             // CHỖ NÀY QUAN TRỌNG: Chỉ add đúng 6 giá trị tương ứng 6 cột trên
-                            table.Rows.Add(nv.ID, nv.HoVaTen, nv.DienThoai, nv.DiaChi, nv.TenDangNhap, quyen);
+                            table.Rows.Add(nv.ID, nv.HoVaTen, nv.DienThoai, nv.DiaChi, nv.TenDangNhap, nv.Email, quyen);
                         }
 
                         using (var wb = new XLWorkbook())

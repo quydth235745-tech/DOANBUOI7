@@ -23,12 +23,7 @@ namespace QuanLyHosting
         {
 
         }
-        // 2. HÀM LOAD DỮ LIỆU LÊN LƯỚI
-        private void LoadGridTenMien()
-        {
-            dgvTenMien.AutoGenerateColumns = false; // Chặn đẻ thêm cột bậy bạ
-            
-        }
+
 
         private void BatTatChucNang(bool dangCapNhat)
         {
@@ -152,7 +147,7 @@ namespace QuanLyHosting
                         context.SaveChanges();
                         MessageBox.Show("Đã xóa xong!");
 
-                        LoadGridTenMien();
+                        LoadTenMien();
                         btnHuyBo_Click(null, null);
                     }
                 }
@@ -183,17 +178,141 @@ namespace QuanLyHosting
 
         private void btnXuat_Click(object sender, EventArgs e)
         {
+            try
+            {
+                using (SaveFileDialog sfd = new SaveFileDialog() { Filter = "Excel Workbook|*.xlsx", FileName = "DanhSachTenMien.xlsx" })
+                {
+                    if (sfd.ShowDialog() == DialogResult.OK)
+                    {
+                        DataTable table = new DataTable();
+                        table.Columns.Add("ID", typeof(int));
+                        table.Columns.Add("Tên Miền", typeof(string));
+                        table.Columns.Add("Nhà Cung Cấp", typeof(string));
+                        table.Columns.Add("Số Năm", typeof(int));
+                        table.Columns.Add("Đơn Giá", typeof(decimal));
 
+                        // Bốc dữ liệu y chang cái lưới
+                        var ds = context.TenMien.Select(t => new
+                        {
+                            ID = t.ID,
+                            TenMien = t.TenDuoi,
+                            NhaCungCap = t.NhaCungCap != null ? t.NhaCungCap.TenNhaCungCap : "",
+                            SoNam = t.SoNam,
+                            DonGia = t.DonGia
+                        }).ToList();
+
+                        foreach (var item in ds)
+                        {
+                            table.Rows.Add(item.ID, item.TenMien, item.NhaCungCap, item.SoNam, item.DonGia);
+                        }
+
+                        using (var wb = new ClosedXML.Excel.XLWorkbook())
+                        {
+                            wb.Worksheets.Add(table, "TenMien").Columns().AdjustToContents();
+                            wb.SaveAs(sfd.FileName);
+                        }
+                        MessageBox.Show("Xuất danh sách Tên Miền thành công rực rỡ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi xuất file: " + ex.Message);
+            }
         }
 
         private void btnNhap_Click(object sender, EventArgs e)
         {
+            try
+            {
+                using (OpenFileDialog ofd = new OpenFileDialog() { Filter = "Excel Workbook|*.xlsx" })
+                {
+                    if (ofd.ShowDialog() == DialogResult.OK)
+                    {
+                        using (var wb = new ClosedXML.Excel.XLWorkbook(ofd.FileName))
+                        {
+                            var sheet = wb.Worksheet(1);
+                            var rows = sheet.RangeUsed().RowsUsed().Skip(1); // Bỏ qua tiêu đề
+                            int count = 0;
 
+                            foreach (var row in rows)
+                            {
+                                try
+                                {
+                                    string tenMien = row.Cell(2).GetValue<string>()?.Trim();
+                                    if (string.IsNullOrEmpty(tenMien)) continue;
+
+                                    string tenNCC = row.Cell(3).GetValue<string>()?.Trim();
+
+                                    // Lấy số năm và đơn giá, nếu file gõ bậy thì tự gán mặc định
+                                    int soNam = row.Cell(4).TryGetValue<int>(out int sn) ? sn : 1;
+                                    decimal donGia = row.Cell(5).TryGetValue<decimal>(out decimal dg) ? dg : 0;
+
+                                    // Dò ID Nhà Cung Cấp
+                                    var ncc = context.NhaCungCap.FirstOrDefault(n => n.TenNhaCungCap == tenNCC);
+                                    int idNCC = ncc != null ? ncc.ID : context.NhaCungCap.First().ID;
+
+                                    // Kiểm tra tên miền có tồn tại chưa
+                                    if (!context.TenMien.Any(t => t.TenDuoi == tenMien))
+                                    {
+                                        TenMien tm = new TenMien
+                                        {
+                                            TenDuoi = tenMien,
+                                            NhaCungCapID = idNCC,
+                                            SoNam = soNam,
+                                            DonGia = donGia
+                                        };
+                                        context.TenMien.Add(tm);
+                                        count++;
+                                    }
+                                }
+                                catch { continue; } // Lỗi 1 dòng thì kệ nó, đọc tiếp
+                            }
+
+                            context.SaveChanges();
+                            LoadTenMien(); // Nạp lại lưới
+                            MessageBox.Show($"Đã nạp thành công {count} Tên miền mới!", "Thông báo");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi nạp file: " + ex.Message);
+            }
         }
 
         private void btnHuyBo_Click(object sender, EventArgs e)
         {
             frmTenMien_Load(sender, e);
+        }
+
+        private void btnTimKiem_Click(object sender, EventArgs e)
+        {
+            string tuKhoa = txtTenMien.Text.Trim().ToLower();
+
+            // Nếu ô tên miền trống bóc thì load lại nguyên danh sách
+            if (string.IsNullOrEmpty(tuKhoa))
+            {
+                LoadTenMien();
+                return;
+            }
+
+            var dsTimKiem = context.TenMien
+                .Where(t => t.TenDuoi.ToLower().Contains(tuKhoa))
+                .Select(t => new
+                {
+                    ID = t.ID,
+                    TenMien = t.TenDuoi,
+                    DonGia = t.DonGia,
+                    SoNam = t.SoNam,
+                    NhaCungCap = t.NhaCungCap != null ? t.NhaCungCap.TenNhaCungCap : "Chưa có"
+                }).ToList();
+
+            dgvTenMien.DataSource = dsTimKiem;
+
+            if (dsTimKiem.Count == 0)
+                MessageBox.Show("Tìm không ra Tên miền nào khớp hết trơn!", "Thông báo");
         }
     }
 }
